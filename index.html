@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>منجز المذكرات البيداغوجية — التربية البدنية والرياضية</title>
+<meta name="description" content="توليد مذكرات بيداغوجية كاملة في التربية البدنية والرياضية دون إنترنت — من الهدف إلى المذكرة في ثوانٍ.">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="64x64" href="./favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<style>
+:root{
+  --teal:#0f766e; --teal-d:#0b5c55; --teal-xd:#08453f;
+  --bg:#edf1f4; --card:#ffffff; --line:#dde5ec; --text:#0f172a; --muted:#64748b;
+  --green-soft:#e8f6ef; --green-text:#0b5c55;
+  --amber-bg:#fffbe6; --amber-line:#eed98a; --amber-text:#7a5c00;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic","Noto Sans Arabic",sans-serif;}
+button{font-family:inherit;cursor:pointer}
+.hidden{display:none !important}
+
+/* ===== الترويسة ===== */
+.appbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;
+  gap:14px;padding:10px 18px;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);flex-wrap:wrap}
+.app-id{display:flex;align-items:center;gap:12px;min-width:0}
+.app-logo{width:52px;height:52px;border-radius:14px;box-shadow:0 4px 12px rgba(11,92,85,.35);flex:0 0 auto}
+.app-id h1{font-size:16px;margin:0;color:var(--teal-xd);font-weight:800;line-height:1.35}
+.app-id p{font-size:11.5px;margin:2px 0 0;color:var(--muted)}
+.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#fff;color:#0f172a;border-radius:10px;
+  padding:8px 13px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px;
+  box-shadow:0 1px 2px rgba(2,44,38,.06);transition:.15s}
+.btn:hover{border-color:var(--teal);color:var(--teal-d)}
+.btn.primary{background:var(--teal);border-color:var(--teal-d);color:#fff}
+.btn.primary:hover{background:var(--teal-d);color:#fff}
+.offline-badge{color:var(--green-text);background:var(--green-soft);border:1px solid #bfe6d5;
+  border-radius:999px;padding:7px 13px;font-size:12px;font-weight:700;white-space:nowrap}
+
+/* زر تثبيت التطبيق — يظهر فقط عند إمكانية التثبيت */
+.install-btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#0f766e,#0b5c55);
+  color:#fff;border:0;border-radius:12px;padding:9px 16px;font-size:13px;font-weight:800;
+  box-shadow:0 6px 16px rgba(15,118,110,.4);animation:pulse 2.2s infinite}
+.install-btn:hover{filter:brightness(1.08)}
+@keyframes pulse{0%,100%{box-shadow:0 6px 16px rgba(15,118,110,.4)}50%{box-shadow:0 6px 26px rgba(15,118,110,.65)}}
+
+.file-warning{max-width:1180px;margin:12px auto 0;padding:11px 16px;background:#fdf3d0;
+  border:1.5px solid #ecd27e;color:#6b5200;border-radius:12px;font-size:13px;line-height:1.8}
+.file-warning b{color:#4a3a00}
+
+main{padding:14px 14px 30px}
+
+/* ===== بطاقة النموذج ===== */
+.card{background:var(--card);border-radius:18px;box-shadow:0 6px 22px rgba(2,44,38,.08);
+  border:1px solid #eef2f6}
+.form-card{max-width:1180px;margin:12px auto 0;padding:20px 22px}
+.lbl{display:block;font-size:13px;font-weight:700;color:#334155;margin:14px 0 7px}
+.lbl .req{color:#dc2626}
+select,input,textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;
+  padding:11px 12px;font-size:14.5px;font-family:inherit;background:#fbfcfe;transition:.15s;color:var(--text)}
+select:focus,input:focus,textarea:focus{outline:0;border-color:var(--teal);
+  background:#fff;box-shadow:0 0 0 3px rgba(15,118,110,.14)}
+.nature{font-size:12.5px;color:var(--muted);margin:6px 2px 0;text-align:left}
+.nature b{color:var(--teal-d)}
+
+.segmented{display:flex;gap:6px;background:#eceff5;border-radius:16px;padding:6px}
+.seg{flex:1;border:0;background:transparent;border-radius:12px;padding:12px 8px;
+  font-size:14.5px;font-weight:800;color:#475569;transition:.2s}
+.seg.active{background:var(--teal);color:#fff;box-shadow:0 5px 14px rgba(11,92,85,.35)}
+
+textarea#objectif{min-height:84px;line-height:1.8;resize:vertical}
+.info-bar{background:var(--green-soft);border:1px dashed #bfe6d5;color:var(--green-text);
+  border-radius:10px;padding:9px 13px;font-size:12px;line-height:1.9;margin:12px 0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{border:1px solid #cfe7dd;background:#f2faf6;color:var(--green-text);border-radius:999px;
+  padding:8px 14px;font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;gap:7px;transition:.15s}
+.chip:hover{border-color:var(--teal)}
+.chip.active{background:var(--teal);border-color:var(--teal-d);color:#fff}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;margin-top:14px}
+.field label{font-size:12.5px;font-weight:700;color:#334155;display:block;margin-bottom:6px}
+
+.settings{border:1.5px solid var(--line);border-radius:14px;margin-top:16px;overflow:hidden}
+.settings summary{list-style:none;display:flex;align-items:center;gap:10px;padding:13px 16px;
+  font-weight:800;color:#334155;font-size:13.5px;user-select:none}
+.settings summary::-webkit-details-marker{display:none}
+.settings summary .chev{transition:.2s;color:var(--muted)}
+.settings[open] summary .chev{transform:rotate(180deg)}
+.settings .body{border-top:1px solid var(--line);padding:14px 16px;background:#fcfdfd}
+.checkline{display:flex;align-items:center;gap:9px;font-size:13px;color:#334155;
+  padding:9px 10px;border-radius:10px;background:#f2faf6;border:1px dashed #bfe6d5;margin-bottom:12px}
+.checkline input{width:auto}
+
+.gen-row{display:flex;gap:10px;margin-top:16px}
+.reset-btn{width:54px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-size:21px;color:#475569}
+.reset-btn:hover{color:var(--teal-d);border-color:var(--teal)}
+.generate{flex:1;border:0;border-radius:14px;padding:16px;font-size:17px;font-weight:900;color:#fff;
+  background:linear-gradient(135deg,#106d5f,#0b5c55);box-shadow:0 8px 22px rgba(11,92,85,.35);letter-spacing:.2px}
+.generate:hover{filter:brightness(1.1)}
+.generate:active{transform:translateY(1px)}
+.caption{text-align:center;color:var(--muted);font-size:12px;margin-top:10px}
+
+/* ===== نصيحة ===== */
+.tip{max-width:1180px;margin:16px auto;background:var(--amber-bg);border:1.5px solid var(--amber-line);
+  color:var(--amber-text);border-radius:14px;padding:12px 16px;font-size:13px;line-height:1.9;
+  display:flex;gap:10px;align-items:flex-start}
+.tip b{color:#5b4600}
+
+/* ===== المعاينة ===== */
+.preview-card{max-width:1180px;margin:0 auto;overflow:hidden}
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 14px;
+  border-bottom:1px solid var(--line);background:#fff}
+.zoom{display:flex;align-items:center;gap:6px}
+.zoom button{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:#fff;font-size:16px;font-weight:800;color:#334155}
+.zoom-val{font-size:12.5px;font-weight:800;color:#334155;min-width:44px;text-align:center}
+.export-annex{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:#334155;
+  border:1px solid var(--line);padding:7px 12px;border-radius:10px;background:#fff}
+.export-annex input{width:auto;accent-color:var(--teal)}
+.pill{background:#eceff5;border-radius:999px;padding:7px 13px;font-size:12px;font-weight:800;color:#334155;white-space:nowrap}
+.pill.green{background:var(--green-soft);color:var(--green-text);border:1px solid #bfe6d5}
+.tabs{margin-inline-start:auto;display:flex;background:#eceff5;border-radius:12px;padding:4px;gap:4px}
+.tab{border:0;background:transparent;padding:9px 15px;border-radius:9px;font-weight:800;font-size:12.5px;color:#475569}
+.tab.active{background:#fff;color:var(--teal-d);box-shadow:0 2px 6px rgba(2,44,38,.15)}
+
+.a4-wrap{background:#dde5ec;padding:24px 14px;overflow:auto}
+.page{background:#fff;max-width:1120px;margin:0 auto;padding:20px 22px 26px;
+  box-shadow:0 12px 34px rgba(2,44,38,.22);
+  font-family:"Traditional Arabic","Simplified Arabic",Amiri,"Noto Naskh Arabic",serif;color:#111}
+.letterhead{text-align:center;line-height:1.75;font-size:14.5px}
+.letterhead .nat1{font-weight:800}
+.doc-topline{display:flex;justify-content:space-between;gap:16px;font-size:13px;margin:10px 2px 0}
+.doc-title{text-align:center;font-size:16.5px;font-weight:800;color:var(--teal-xd);
+  border-bottom:2.5px solid var(--teal);padding:8px 0;margin:8px 0 0}
+
+table{border-collapse:collapse;width:100%}
+.doc-table td,.doc-table th{border:1px solid #8fa8a0;padding:5px 7px;font-size:11.5px;line-height:1.75;vertical-align:top}
+.info-table{margin-top:10px}
+.info-table .k{background:#f2f7f5;font-weight:800;width:22%;color:var(--teal-xd)}
+.stages-table{margin-top:0}
+.stages-table thead th{background:var(--teal);color:#fff;font-size:12px;border:1px solid var(--teal-d);
+  padding:7px 6px;text-align:center}
+.phase-name{font-weight:900;color:var(--teal-xd);font-size:12.5px}
+.stage-row td{background:#fff}
+.stage-row:nth-child(even) td{background:#fcfefd}
+.time-cell{font-weight:900;text-align:center;white-space:nowrap;color:var(--teal-xd)}
+.row-tools{display:flex;gap:4px;justify-content:flex-start;margin-top:6px;opacity:0;transition:.15s}
+.stage-row:hover .row-tools{opacity:1}
+.row-tools button{border:1px solid var(--line);background:#fff;border-radius:7px;font-size:11px;padding:3px 8px;color:#475569}
+.row-tools button.del{color:#b91c1c;border-color:#f3c1c1}
+.total-row td{background:var(--green-soft);font-weight:900;color:var(--green-text);text-align:center}
+.doc-note{font-size:12px;margin:10px 2px 0;color:#1f2937}
+.sig-row{display:flex;gap:26px;margin-top:30px;font-size:13px}
+.sig{flex:1;text-align:center}
+.sig .who{font-weight:800}
+.sig .dots{margin-top:40px;border-top:1.6px dashed #6b7f7a;padding-top:4px;color:#475569}
+.add-stage-wrap{display:flex;justify-content:center;margin-top:10px}
+.add-stage{border:1.5px dashed var(--teal);background:#f2faf6;color:var(--teal-d);
+  border-radius:11px;padding:9px 20px;font-weight:800;font-size:13px}
+
+/* ===== الملحق (البطاقة المعرفية والمخطط) ===== */
+.annex{margin-top:16px;border:2px dashed var(--teal);border-radius:14px;padding:14px 16px;background:#f6fcfa}
+.annex h3,.card-panel h3{color:var(--teal-xd);font-size:15px;margin:6px 0 8px;border-bottom:1.5px solid #bfe6d5;padding-bottom:6px}
+.annex ul,.card-panel ul{margin:6px 0;padding-inline-start:20px;line-height:1.9;font-size:12px}
+.plan-bar{display:flex;height:52px;border:1.5px solid var(--teal-d);border-radius:10px;overflow:hidden;margin:8px 0}
+.plan-seg{display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;
+  font-size:9.5px;line-height:1.5;text-align:center;padding:2px;border-left:1px solid rgba(255,255,255,.4)}
+.chain{display:flex;gap:8px;align-items:stretch;margin:8px 0;flex-wrap:wrap}
+.chain .link{flex:1;min-width:150px;border:1px solid #bfe6d5;border-radius:10px;padding:8px 10px;
+  background:#fff;font-size:11px;line-height:1.8}
+.chain .link b{display:block;color:var(--teal-xd);font-size:11px;margin-bottom:3px}
+.chain .arrow{align-self:center;font-size:16px;color:var(--teal)}
+
+.panel{display:none}
+.panel.active{display:block}
+
+/* ===== الأرشيف (مودال) ===== */
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;
+  background:rgba(2,24,21,.55);padding:20px}
+.modal.show{display:flex}
+.modal-card{background:#fff;border-radius:18px;width:100%;max-width:620px;max-height:82vh;overflow:auto;
+  padding:18px 18px 14px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.modal-card h2{margin:2px 0 12px;font-size:17px;color:var(--teal-xd);display:flex;justify-content:space-between;align-items:center}
+.modal-close{border:0;background:#f1f5f9;border-radius:9px;width:34px;height:34px;font-size:16px}
+.archive-item{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#fbfcfe}
+.archive-item .t{font-weight:800;font-size:13px;color:#1f2937}
+.archive-item .d{font-size:11px;color:var(--muted);margin-top:3px}
+.archive-item .ops{display:flex;gap:6px}
+.archive-item button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700}
+.archive-item .load{color:var(--teal-d);border-color:#bfe6d5}
+.archive-item .del{color:#b91c1c;border-color:#f3c1c1}
+.archive-empty{text-align:center;color:var(--muted);padding:28px 10px;font-size:13.5px}
+.archive-foot{display:flex;justify-content:flex-end;margin-top:6px}
+.clear-all{background:#fff1f1;border:1px solid #fecaca;color:#b91c1c;border-radius:9px;padding:8px 14px;font-size:12px;font-weight:800}
+
+/* ===== تنبيهات ===== */
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,16px);z-index:60;
+  background:#083f38;color:#c9ffe9;padding:12px 22px;border-radius:12px;font-size:13.5px;font-weight:700;
+  opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:900px){
+  .grid2{grid-template-columns:1fr 1fr;gap:10px}
+  .app-id p{display:none}
+}
+@media (max-width:640px){
+  .grid2{grid-template-columns:1fr}
+  .actions .btn{padding:8px 9px;font-size:12px}
+  .btn .lbl-long{display:none}
+  .page{padding:14px 8px}
+  .doc-table td,.doc-table th{font-size:9.5px;padding:4px}
+  .a4-wrap{padding:12px 6px}
+}
+
+/* ===== الطباعة / PDF ===== */
+@page{size:A4;margin:9mm}
+@media print{
+  body{background:#fff}
+  .appbar,.form-card,.tip,.toolbar,.file-warning,.modal,.toast,.add-stage-wrap,.row-tools{display:none !important}
+  main{padding:0}
+  .preview-card{box-shadow:none;border:0}
+  .a4-wrap{background:#fff;padding:0;overflow:visible}
+  .page{box-shadow:none;max-width:none;margin:0;padding:0;transform:none !important;font-size:10pt}
+  .panel{display:none !important}
+  .panel.active{display:block !important}
+  .doc-table td,.doc-table th{font-size:8.5pt;padding:3px 4px}
+  .annex{break-inside:avoid}
+  .stages-table tr{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ الترويسة ══════════ -->
+<header class="appbar">
+  <div class="app-id">
+    <img class="app-logo" src="./icon-192.png" alt="أيقونة التطبيق" width="52" height="52">
+    <div>
+      <h1>منجز المذكرات البيداغوجية</h1>
+      <p>التربية البدنية والرياضية — من الهدف إلى المذكرة الكاملة في ثوانٍ</p>
+    </div>
+  </div>
+  <div class="actions">
+    <button id="btnInstall" class="install-btn hidden" title="تثبيت التطبيق على هاتفك">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0l-4.2-4.2M12 15l4.2-4.2M4 19.5h16" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      تثبيت التطبيق
+    </button>
+    <button id="btnWord" class="btn primary">تصدير Word <span aria-hidden="true">📄</span></button>
+    <button id="btnPrint" class="btn">طباعة <span aria-hidden="true">🖨️</span><span class="lbl-long"> / PDF</span></button>
+    <button id="btnSave" class="btn">حفظ <span aria-hidden="true">💾</span></button>
+    <button id="btnArchive" class="btn">الأرشيف <span aria-hidden="true">🗄️</span></button>
+    <span class="offline-badge">✓ يعمل دون إنترنت</span>
+  </div>
+</header>
+
+<!-- تحذير عند الفتح كملف محلي (content:// أو file://) -->
+<div id="fileWarning" class="file-warning hidden">
+  ⚠️ <b>التطبيق مفتوح كملف محلي (<span id="fwProto">content://</span>).</b>
+  في هذه الحالة لا تستطيع أيّ متصفحات Android أو iOS إظهار أيقونة/زر «تثبيت التطبيق»، لأن التثبيت (PWA) يتطلب رابطًا آمنًا يبدأ بـ <b>https://</b>.
+  الحل: ارفع مجلد التطبيق على أي استضافة HTTPS مجانية (GitHub Pages / Netlify / Vercel / Firebase Hosting) وشاركه مع زملائك — وستظهر أيقونة التثبيت تلقائيًا.
+</div>
+
+<main>
+  <!-- ══════════ بطاقة النموذج ══════════ -->
+  <section class="card form-card" aria-label="نموذج المذكرة">
+    <label class="lbl" for="activity" style="margin-top:0">النشاط الرياضي</label>
+    <select id="activity"></select>
+    <p class="nature">طبيعة النشاط: <b id="natVal">النشاط الفردي</b> — عدد المهارات المتاحة: <b id="skillsCount">5</b></p>
+
+    <span class="lbl">نوع الحصة</span>
+    <div class="segmented" id="sessionTypeSeg" role="tablist">
+      <button class="seg" data-v="تشخيصي" role="tab">تشخيصي</button>
+      <button class="seg active" data-v="تعليمية" role="tab" aria-selected="true">تعليمية</button>
+      <button class="seg" data-v="تحصيلي" role="tab">تحصيلي</button>
+    </div>
+
+    <label class="lbl" for="objectif">الهدف من الحصة <span class="req">*</span></label>
+    <textarea id="objectif" spellcheck="false"></textarea>
+
+    <div class="info-bar" id="infoNearest">السنة الثالثة ثانوي: سيُختار أقرب نص من مذكراتك الأصلية (48 مذكرة) إلى هذا الهدف، ويُعرض بنفس التدريس والجدول. يمكن إيقاف ذلك من الإعدادات بالأسفل.</div>
+    <div class="chips" id="chips" aria-label="أهداف جاهزة"></div>
+
+    <div class="grid2">
+      <div class="field"><label for="memoNum">رقم المذكرة</label><input id="memoNum" type="text" value="02" inputmode="numeric"></div>
+      <div class="field"><label for="unitNum">رقم الوحدة</label><input id="unitNum" type="text" value="01" inputmode="numeric"></div>
+      <div class="field"><label for="classe">القسم</label><input id="classe" type="text" value="3 علوم تجريبية"></div>
+      <div class="field"><label for="date">التاريخ</label><input id="date" type="text" value="2026/11/30" inputmode="numeric" placeholder="2026/11/30"></div>
+      <div class="field"><label for="duration">مدة الحصة (د)</label><input id="duration" type="number" value="60" min="10" max="180" step="5"></div>
+      <div class="field"><label for="learners">عدد المتعلمين</label><input id="learners" type="number" value="32" min="1" max="60"></div>
+    </div>
+
+    <!-- إعدادات المذكرة (الترويسة والهدف الخاص) -->
+    <details class="settings" id="letterheadSettings">
+      <summary><span class="chev">▾</span> إعدادات المذكرة (الترويسة والهدف الخاص)</summary>
+      <div class="body">
+        <label class="checkline"><input type="checkbox" id="useNearest" checked>
+          عرض أقرب مذكرة من مذكراتك الأصلية (48 مذكرة) بنفس أسلوب التدريس والجدول — <span style="color:var(--muted)">يمكن إيقافه</span>
+        </label>
+        <div class="grid2" style="margin-top:0">
+          <div class="field"><label for="ministry">الوزارة</label><input id="ministry" type="text" value="وزارة التربية الوطنية"></div>
+          <div class="field"><label for="academy">مديرية التربية لولاية</label><input id="academy" type="text" value="الولاية"></div>
+          <div class="field"><label for="school">المؤسسة</label><input id="school" type="text" value="اسم المؤسسة"></div>
+          <div class="field"><label for="teacher">الأستاذ</label><input id="teacher" type="text" value="الأستاذ"></div>
+          <div class="field"><label for="season">الموسم الدراسي</label><input id="season" type="text" value="2026 / 2027"></div>
+          <div class="field"><label for="specificGoal">الهدف الخاص</label><input id="specificGoal" type="text" value="التمكن من أداء انطلاقة ناجحة لتسجيل أفضل توقيت وضمان الفوز"></div>
+        </div>
+        <div class="field" style="margin-top:12px"><label for="procedural">الهدف الإجرائي للحصة</label><input id="procedural" type="text" value="أن يتمكن المتعلم من أداء انطلاقة سريعة وناجحة 3 مرات لتحسين التوقيت المسجل في مسافة 60م."></div>
+        <div class="field" style="margin-top:12px"><label for="terminal">الكفاءة الختامية</label><input id="terminal" type="text" value="أن يتمكن المتعلم من ضبط الاستجابات السلوكية مع تنويع أشكال وشدة الحركة ضمن تنسيقية أو منتوج رياضي ذو صيغة جمالية."></div>
+      </div>
+    </details>
+
+    <div class="gen-row">
+      <button class="reset-btn" id="btnReset" title="إعادة الضبط" aria-label="إعادة الضبط">↺</button>
+      <button class="generate" id="btnGenerate">✨ توليد المذكرة الآن</button>
+    </div>
+    <p class="caption">يعمل التطبيق دون إنترنت — كل التوليد يتم داخل جهازك.</p>
+  </section>
+
+  <!-- ══════════ نصيحة ══════════ -->
+  <div class="tip" role="note">
+    <span aria-hidden="true">💡</span>
+    <span><b>نصيحة:</b> كل خانة في المذكرة قابلة للتعديل: انقر عليها واكتب مباشرة. يمكنك أيضًا إضافة أو حذف الأسطر والمراحل من الأزرار التي تظهر عند تمرير الفأرة فوق الجدول.</span>
+  </div>
+
+  <!-- ══════════ المعاينة ══════════ -->
+  <section class="card preview-card" aria-label="معاينة المذكرة">
+    <div class="toolbar">
+      <div class="zoom" aria-label="التحكم في حجم المعاينة">
+        <button id="zoomOut" title="تصغير">−</button>
+        <span class="zoom-val" id="zoomVal">100%</span>
+        <button id="zoomIn" title="تكبير">+</button>
+      </div>
+      <label class="export-annex" title="إرفاق البطاقة المعرفية والمخطط في التصدير والطباعة">
+        <input type="checkbox" id="exportAnnex" checked> تصدير مع الملحق
+      </label>
+      <span class="pill green" id="srcPill">من مذكراتك الأصلية · رقم 02</span>
+      <span class="pill" id="metaPill">60 د · 3 علوم تجريبية</span>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="panelMemo" role="tab">المذكرة البيداغوجية 📄</button>
+        <button class="tab" data-tab="panelCard" role="tab">البطاقة المعرفية والمخطط 📖</button>
+      </div>
+    </div>
+
+    <div class="a4-wrap">
+      <!-- ───────── الورقة A4 ───────── -->
+      <div class="page" id="docPage">
+
+        <!-- اللوحة 1: المذكرة البيداغوجية -->
+        <div class="panel active" id="panelMemo" role="tabpanel">
+          <div class="letterhead">
+            <div class="nat1">الجمهورية الجزائرية الديمقراطية الشعبية</div>
+            <div id="lhMinistry">وزارة التربية الوطنية</div>
+            <div>مديرية التربية لولاية <span id="lhAcademy">الولاية</span></div>
+            <div id="lhSchool">اسم المؤسسة</div>
+          </div>
+          <div class="doc-topline">
+            <span>الأستاذ: <b id="lhTeacher">الأستاذ</b></span>
+            <span>الموسم الدراسي: <b id="lhSeason">2026 / 2027</b></span>
+          </div>
+          <h2 class="doc-title" id="docTitle">مذكرة رقم 02 — الجري السريع (60م) — النشاط الفردي</h2>
+
+          <table class="doc-table info-table" id="infoTable">
+            <tr><td class="k">المؤسسة:</td><td id="itSchool">اسم المؤسسة</td>
+                <td class="k">المستوى:</td><td id="itLevel">السنة الثالثة ثانوي — القسم: <span id="itClasse">3 علوم تجريبية</span></td></tr>
+            <tr><td class="k">الأستاذ:</td><td id="itTeacher">الأستاذ</td>
+                <td class="k">المذكرة:</td><td>رقم: <span id="itMemo">02</span> — الوحدة: <span id="itUnit">01</span> — نوع الحصة: <span id="itType">حصة تعليمية</span></td></tr>
+            <tr><td class="k">النشاط:</td><td id="itActivity" colspan="3">الجري السريع (60م) — النشاط الفردي — التوقيت: <span id="itDuration">60</span> د — التاريخ: <span id="itDate">2026/11/30</span></td></tr>
+            <tr><td class="k">الوسائل التعليمية:</td><td id="itResources" colspan="3">مضمار جري مستقيم 60م / كرونومتر / أضاء / شواخص مرقمة / مكعبات انطلاق / صفارة / شريط قياس / بطاقة ملاحظة</td></tr>
+            <tr><td class="k">الهدف الخاص:</td><td id="itSpecific" colspan="3">التمكن من أداء انطلاقة ناجحة لتسجيل أفضل توقيت وضمان الفوز</td></tr>
+            <tr><td class="k">الهدف الإجرائي للحصة:</td><td id="itProcedural" colspan="3">أن يتمكن المتعلم من أداء انطلاقة سريعة وناجحة 3 مرات لتحسين التوقيت المسجل في مسافة 60م.</td></tr>
+            <tr><td class="k">الكفاءة الختامية:</td><td id="itTerminal" colspan="3">أن يتمكن المتعلم من ضبط الاستجابات السلوكية مع تنويع أشكال وشدة الحركة ضمن تنسيقية أو منتوج رياضي ذو صيغة جمالية.</td></tr>
+          </table>
+
+          <table class="doc-table stages-table" id="stagesTable" style="margin-top:12px">
+            <thead>
+              <tr>
+                <th style="width:13%">مراحل التعلم</th>
+                <th style="width:21%">الأهداف الإجرائية</th>
+                <th style="width:7%">الوقت</th>
+                <th style="width:23%">وضعيات التعلم</th>
+                <th style="width:18%">ظروف الإنجاز</th>
+                <th style="width:18%">معايير النجاح</th>
+              </tr>
+            </thead>
+            <tbody id="stagesBody"></tbody>
+            <tfoot>
+              <tr class="total-row"><td colspan="6"><span id="totalLine">المجموع الكلي لزمن الحصة: 60 دقيقة — عدد المتعلمين: 32</span></td></tr>
+            </tfoot>
+          </table>
+          <div class="add-stage-wrap"><button class="add-stage" id="btnAddStage">＋ إضافة مرحلة</button></div>
+
+          <p class="doc-note"><b>ملاحظة:</b> تُنجَز الحصة وفق التدرج المحدد، مع تعديل ظروف الإنجاز حسب طبيعة الفضاء والوسائل المتوفرة.</p>
+
+          <div class="sig-row">
+            <div class="sig"><div class="who">الأستاذ: <span id="sigTeacher">الأستاذ</span></div><div class="dots">التوقيع والختم</div></div>
+            <div class="sig"><div class="who">المفتش:</div><div class="dots">التوقيع والختم</div></div>
+            <div class="sig"><div class="who">المدير:</div><div class="dots">التوقيع والختم</div></div>
+          </div>
+
+          <!-- الملحق (يُرفق عند التصدير/الطباعة إذا فُعّل الخيار) -->
+          <div class="annex" id="annexBlock">
+            <h3>الملحق — البطاقة المعرفية للنشاط ومخطط الحصة</h3>
+            <div id="annexContent"></div>
+          </div>
+        </div>
+
+        <!-- اللوحة 2: البطاقة المعرفية والمخطط -->
+        <div class="panel card-panel" id="panelCard" role="tabpanel">
+          <h3>البطاقة المعرفية للنشاط</h3>
+          <div id="cardContent"></div>
+          <h3 style="margin-top:14px">مخطط الحصة (توزيع الزمن)</h3>
+          <div class="plan-bar" id="planBar"></div>
+          <h3 style="margin-top:14px">سلسلة الأهداف</h3>
+          <div class="chain">
+            <div class="link"><b>هدف الحصة</b><span id="chainObjectif"></span></div>
+            <div class="arrow">⬅</div>
+            <div class="link"><b>الهدف الإجرائي للحصة</b><span id="chainProcedural"></span></div>
+            <div class="arrow">⬅</div>
+            <div class="link"><b>الأهداف الجزائية</b>مشتقة آليًا من مراحل التعلم في الجدول (التحضيرية ← التعلمية الأولى ← التعلمية الثانية ← الثالثة ← الختامية)</div>
+          </div>
+        </div>
+
+      </div><!-- /page -->
+    </div><!-- /a4-wrap -->
+  </section>
+</main>
+
+<!-- ══════════ مودال الأرشيف ══════════ -->
+<div class="modal" id="archiveModal" role="dialog" aria-modal="true" aria-label="الأرشيف">
+  <div class="modal-card">
+    <h2>🗄️ الأرشيف — مذكراتي المحفوظة
+      <button class="modal-close" id="archiveClose" aria-label="إغلاق">✕</button>
+    </h2>
+    <div id="archiveList"></div>
+    <div class="archive-empty hidden" id="archiveEmpty">لا توجد مذكرات محفوظة بعد.<br>اضغط «حفظ 💾» أعلى الصفحة لتخزين مذكرتك الحالية هنا (تعمل دون إنترنت).</div>
+    <div class="archive-foot"><button class="clear-all" id="archiveClearAll">مسح كل الأرشيف</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+'use strict';
+/* ============================================================
+   منجز المذكرات البيداغوجية — منطق التطبيق (يعمل دون إنترنت)
+   ============================================================ */
+const $ = (s, r) => (r||document).querySelector(s);
+const $$ = (s, r) => Array.from((r||document).querySelectorAll(s));
+const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const toastEl = $('#toast');
+let toastTimer = null;
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3400);
+}
+
+/* ═══════════ قاعدة بيانات الأنشطة (النصوص القريبة من مذكراتك الأصلية) ═══════════ */
+const COMMON_PREP = {
+  phase:'المرحلة التحضيرية',
+  objectives:['تهيئة فسيولوجية ونفسية للمتعلم.','تنشيط عمل الجهازين القلبي والتنفسي.','مراقبة نبضات القلب وتهيئة المفاصل.'],
+  situations:['بقيادة قائد الفوج: جري خفيف حول الميدان مع تنظيم التمهيد والرقيب.','تمرينات خاصة بالمرونة والمفاصل لتطويل العضلات السفلية والعلوية من الثبات ثم الحركة.','لعبة ترفيهية تنشيطية لسرعة رد الفعل.'],
+  conditions:['الحفاظ على الإيقاع المناسب أثناء الجري.','مراقبة نبضات القلب.','احترام توجيهات قائد الفوج.'],
+  criteria:['التسخين العام يكون جماعيًا (بقيادة قائد الفوج).','تنشيط عمل الجهازين القلبي والتنفسي.','إتقان الحركات التحضيرية.']
+};
+const COMMON_FINAL = {
+  phase:'المرحلة الختامية',
+  objectives:['مناقشة وتقييم مدى تحقيق هدف الحصة.','العودة التدريجية إلى الهدوء.'],
+  situations:['جمع المتعلمين ومناقشتهم حول مجريات الحصة والصعوبات الملاحظة.','فتح مجال المناقشة وإبداء الملاحظات وتثبيت النقاط الإيجابية.','إعطاء النتائج النهائية وترتيب الأفواج، ثم تمارين تهدئة واسترخاء.'],
+  conditions:['تقبل المواجهة الفردية والجماعية.','احترام الرأي الآخر وتقبل النتيجة بروح رياضية.'],
+  criteria:['إعطاء النتائج وترتيب الفرق.','تحديد نقاط القوة ونقاط التحسن.','العودة إلى الهدوء.']
+};
+
+const ACTIVITIES = [
+{
+  id:'sprint60', label:'الجري السريع (60م) — النشاط الفردي', short:'الجري السريع (60م)',
+  type:'فردي', unit:'01', nearest:'02', nearestCount:48,
+  nature:'النشاط الفردي',
+  skills:['الانطلاق المنخفض والتدرج في استقامة الجسم','التسارع والوصول إلى السرعة القصوى','التوازن واستقامة الجسم والجري في الخط','الإنهاء وتخطي خط الوصول'],
+  objective:'أن يتمكن المتعلم من تنفيذ الانطلاق المنخفض والتدرج في استقامة الجسم مع تحسين التوقيت المسجل في مسافة 60م.',
+  specificGoal:'التمكن من أداء انطلاقة ناجحة لتسجيل أفضل توقيت وضمان الفوز',
+  procedural:'أن يتمكن المتعلم من أداء انطلاقة سريعة وناجحة 3 مرات لتحسين التوقيت المسجل في مسافة 60م.',
+  terminal:'أن يتمكن المتعلم من ضبط الاستجابات السلوكية مع تنويع أشكال وشدة الحركة ضمن تنسيقية أو منتوج رياضي ذو صيغة جمالية.',
+  resources:'مضمار جري مستقيم 60م / كرونومتر / أضاء / شواخص مرقمة / مكعبات انطلاق / صفارة / شريط قياس / بطاقة ملاحظة',
+  card:{
+    definition:'الجري السريع سباقُ عدوٍّ لمسافة 60 مترًا، يهدف إلى قطع المسافة في أقصر توقيت ممكن، انطلاقًا من وضعية الانطلاق المنخفض، مع تدرج في استقامة الجسم حتى بلوغ السرعة القصوى.',
+    points:['الانطلاق المنخفض: وضعية «على أماكنكم» ← «استعد» ← الإشارة، مع ثني الرجل الأمامية 90° والخلفية ~120°.','ميل الجذع للأمام في الخطوات الأولى مع تدرج في استقامة الجسم.','تطويل الخطوات بعد 15–20 مترًا وبلوغ السرعة القصوى مع استرخاء الكتفين.','حركة الذراعين معاكسة للرجلين بقوة وإيقاع منتظم، ونظر مثبت للأمام.','تخطي خط الوصول بميل الجذع للأمام دون تخفيض السرعة.'],
+    rules:['لكل متعلم 3 محاولات، ويُحتسب أفضل توقيت.','الانطلاق المكبر (قبل الإشارة): إنذاران ثم الإقصاء من المنافسة.','يُسجَّل الزمن من الإشارة إلى عبور الجذع لخط الوصول.','احترام دور كل فوج وعدم عرقلة العدائين الآخرين.']
+  },
+  stages:[
+    { ...COMMON_PREP, time:10 },
+    { phase:'الوضعية التعلمية الأولى', time:15,
+      objectives:['تنفيذ انطلاقة ناجحة والمحافظة على تدرج استقامة الجسم.','أداء انطلاقة سريعة وناجحة 3 مرات متتالية.'],
+      situations:['الموقف الأول: يوضع المتعلمون على شكل فاصلين متساويين في العدد خلف خط الانطلاق، وتخصص لكل فوج راية ملونة: عند رفع الراية الحمراء يهرب الفوج الأول ويلاحق الفوج الثاني لمسافة 5 أمتار، ويعاد الأداء 3 مرات.','تصحيح وضعية الانطلاق المنخفض وميل الجذع للأمام في الخطوات الأولى.'],
+      conditions:['العمل في مواقف متدرجة تصاعديًا.','احترام إشارة الانطلاق وتفادي الانطلاق المكبر.','راحة كاملة بين المحاولات (60 – 90 ثانية).'],
+      criteria:['تنفيذ الانطلاقة بنجاح في 3 محاولات.','الإيقاع فوق 170 – 180 ر/د.','احترام إشارة الانطلاق.'] },
+    { phase:'الوضعية التعلمية الثانية', time:10,
+      objectives:['التحكم في وضعية الاستعداد والانطلاق في اللحظة المناسبة.','التنسيق بين الدفع بالرجلين وحركة الذراعين عند البدء.'],
+      situations:['الموقف الثاني: يوضع المتعلمون في وضعية استعداد منخفض (وضعية التأهب)، وعند الإشارة (صوتية أو بصرية) ينطلقون لقطع مسافة 20م، مع التركيز على الدفع القوي والانطلاق السريع.','إعادة المحاولة 3 مرات مع التدرج في استقامة الجسم.'],
+      conditions:['التركيز الجيد للبنيات في وضعية الاستعداد.','تنويع التنبيهات (سمعية – بصرية).','الشدة (70 – 90%) مع راحة كاملة.'],
+      criteria:['سرعة الاستجابة للتنبيه.','صحة نمط الدفع بالرجلين والذراعين.','ثبات الوضعية قبل الإشارة.'] },
+    { phase:'الوضعية التعلمية الثالثة', time:15,
+      objectives:['استثمار الانطلاقة الناجحة لتحسين التوقيت المسجل في مسافة 60م.'],
+      situations:['الموقف الثالث: منافسة تقويمية بين الأفواج على مسافة 60م؛ لكل متعلم 3 محاولات بانطلاقة تنافسية مع تسجيل التوقيت ومقارنته بالتشخيص وتحديد الفائز.'],
+      conditions:['احترام قوانين السباق والإقلاع المحدد.','القياس الدقيق بالكرونومتر.'],
+      criteria:['تحسين التوقيت المسجل في المحاولات الثلاث.','احترام قانون السباق وترتيب النتائج.'] },
+    { ...COMMON_FINAL, time:10 }
+  ]
+},
+{
+  id:'longjump', label:'القفز الطويل — النشاط الفردي', short:'القفز الطويل',
+  type:'فردي', unit:'02', nearest:'04', nearestCount:48,
+  nature:'النشاط الفردي',
+  skills:['الاقتحام والتسارع نحو حلبة القفز','ركلة الارتقاء من الحافة','الطيران مع مد الرجلين للأمام','الهبوط في صندوق الرمل'],
+  objective:'أن يتمكن المتعلم من تنفيذ اقتحام متدرج مع ركلة ارتقاء صحيحة والهبوط داخل صندوق الرمل بمسافة مقبولة.',
+  specificGoal:'التمكن من تنسيق الاقتحام مع ركلة الارتقاء لتحقيق أقصى مسافة قفز',
+  procedural:'أن يتمكن المتعلم من إنجاز قفزة طويلة صحيحة مع احترام مراحل الأداء (اقتحام – ارتقاء – طيران – هبوط) 3 مرات.',
+  terminal:'أن يتمكن المتعلم من ضبط الاستجابات السلوكية مع تنويع أشكال وشدة الحركة ضمن تنسيقية أو منتوج رياضي ذو صيغة جمالية.',
+  resources:'حلبة اقتحام 20–30م / صندوق رمل مهيأ / شريط قياس / شواخص / صفارة / بطاقة ملاحظة',
+  card:{ definition:'القفز الطويل نشاط فردي من ألعاب القوى، يقفز فيه المتعلم بعد اقتحام متدرج من منطقة الارتقاء بهدف بلوغ أبعد مسافة أفقية داخل صندوق الرمل.',
+    points:['اقتحام متدرج السرعة على مسافة 15–25م.','ركلة ارتقاء كاملة القدم من خط الارتقاء دون تجاوزه.','في الطيران: مد الرجلين للأمام والذراعان تدافعان للأعلى ثم للأمام.','الهبوط على الرجلين معًا بثني الركبتين ولف الحوض للأمام.'],
+    rules:['3 محاولات لكل متعلم، ويُحتسب أفضل مسافة.','إذا تجاوز المتعلم خط الارتقاء تُلغى المحاولة.','القياس من أقرب أثر في الرمل إلى خط الارتقاء.'] },
+  stages:[
+    { ...COMMON_PREP, time:10 },
+    { phase:'الوضعية التعلمية الأولى', time:15,
+      objectives:['بناء إيقاع الاقتحام والاقتراب من خط الارتقاء بسرعة متدرجة.'],
+      situations:['الموقف الأول: تمارين اقتراب على 10–15م مع العد التنازلي للخطوات الأخيرة (5·4·3·2·1) ثم الارتقاء من خط مرسوم.','تصحيح وضعية الجذع والنظر للأمام أثناء الاقتحام.'],
+      conditions:['سرعة متدرجة لا نهائية.','ضبط عدد الخطوات الأخيرة المنتظم.','راحة كافية بين المحاولات.'],
+      criteria:['اقتراب من الخط بإيقاع ثابت.','عدم فقدان التوازن قبل الارتقاء.','ثبات عدد الخطوات في 3 محاولات.'] },
+    { phase:'الوضعية التعلمية الثانية', time:10,
+      objectives:['ركلة ارتقاء قوية من الحافة مع بداية طيران صحيحة.'],
+      situations:['الموقف الثاني: قفز بالحجل فوق عوائق منخفضة (حواجز مطاطية) للتركيز على مد الرجل الراكلة كاملة، ثم قفز من خط الارتقاء إلى الرمل.','إعادة المحاولة 3 مرات مع التركيز على الذراعين المدافعتين.'],
+      conditions:['مد الرجل الراكلة كاملة عند الارتقاء.','هبوط ونهوض مرن على الرجل الحرة.','شدة متوسطة مع راحة كاملة.'],
+      criteria:['ارتقاء من الخط دون تجاوزه.','ارتفاع الحوض عند الارتقاء.','طيران متوازن دون سقوط للخلف.'] },
+    { phase:'الوضعية التعلمية الثالثة', time:15,
+      objectives:['استثمار المهارة في منافسة قياس المسافة والتقييم الذاتي.'],
+      situations:['الموقف الثالث: منافسة بين الأفواج: لكل متعلم 3 قفزات كاملة (اقتحام – ارتقاء – طيران – هبوط) مع تسجيل المسافة وترتيب الفائزين.'],
+      conditions:['احترام قانون القفز الطويل.','القياس الدقيق من الأثر إلى الخط.'],
+      criteria:['تحسين أفضل مسافة في المحاولات الثلاث.','احترام تسلسل مراحل الأداء.'] },
+    { ...COMMON_FINAL, time:10 }
+  ]
+},
+{
+  id:'shotput', label:'رمي الجلة — النشاط الفردي', short:'رمي الجلة',
+  type:'فردي', unit:'03', nearest:'06', nearestCount:48,
+  nature:'النشاط الفردي',
+  skills:['حمل الجلة قرب العنق','الوضعية الاستعدادية داخل الدائرة','الدفع والامتداد الكامل للذراع','التوازن بعد الرمي'],
+  objective:'أن يتمكن المتعلم من دفع الجلة بشكل صحيح من الوضعية الاستعدادية مع تحقيق مسافة محترمة.',
+  specificGoal:'التمكن من تنفيذ رمي صحيح للجلة مع احترام الزاوية والتوازن',
+  procedural:'أن يتمكن المتعلم من دفع الجلة بتقنية صحيحة (حمل – انزلاق/دوران – دفع – توازن) 3 مرات متتالية.',
+  terminal:'أن يتمكن المتعلم من ضبط الاستجابات السلوكية مع تنويع أشكال وشدة الحركة ضمن تنسيقية أو منتوج رياضي ذو صيغة جمالية.',
+  resources:'جلة (1–3 كغ حسب الفئة) / دائرة رمي مرسومة / قطاع رمي آمن / شريط قياس / صافرة / بطاقة ملاحظة',
+  card:{ definition:'رمي الجلة نشاط قوة من ألعاب القوى، يدفع فيه المتعلم كرة معدنية من الدائرة باتجاه القطاع بأقصى مسافة ممكنة، مع بقاء القدمين داخل الدائرة حتى لحظة الرمي.',
+    points:['حمل الجلة بأطراف الأصابع ملاصقة للعنق تحت الذقن.','الكوع مرتفع والكتف مائل للخلف؛ توتر عضلي ثم دفع انفجاري.','مد كامل للذراع مع ثني المعصم (السوط) عند الانطلاق.','زاوية انطلاق ~42°؛ بقاء الجسم خلف الدائرة بعد الرمي.'],
+    rules:['الرمي من داخل الدائرة مع البقاء فيها حتى استقرار الجسم.','3 محاولات لكل متعلم، ويُحتسب أفضل مسافة.','الرمية خارج القطاع تُلغى. القياس من أثر سقوط الجلة إلى الدائرة.'] },
+  stages:[
+    { ...COMMON_PREP, time:10 },
+    { phase:'الوضعية التعلمية الأولى', time:15,
+      objectives:['حمل الجلة بشكل صحيح وتبني الوضعية الاستعدادية.'],
+      situations:['الموقف الأول: تمرينات حمل ومحاكاة الدفع دون رمي (دفع كرة طبية خفيفة من الوقوف)، مع التركيز على وضع المرفق والعنق.','تصحيح الوضعية الاستعدادية: ظهر لقطاع الرمي، وزن على الرجل الخلفية.'],
+      conditions:['حمل الجلة بأطراف الأصابع.','مرفق مرتفع وكتف مغلق.','تنفس منتظم قبل كل محاولة.'],
+      criteria:['وضع حمل صحيح في 3 محاولات.','ثبات الوضعية قبل الدفع.','احترام تعليمات الأمن (القطاع خالٍ).'] },
+    { phase:'الوضعية التعلمية الثانية', time:10,
+      objectives:['ربط الانزلاق الخطي بالدفع والامتداد الكامل للذراع.'],
+      situations:['الموقف الثاني: انزلاق خطي داخل الدائرة ثم دفع الجلة نحو القطاع، مع تقسيم الحركة (انزلاق ← توقف ← دفع) ثم ربطها كاملة.','إعادة 3 مرات مع التدرج في شدة الدفع.'],
+      conditions:['البدء من أسفل الدائرة والانزلاق دون انحراف.','دفع متتابع: رجل – حوض – جذع – ذراع.','راحة كافية بين المحاولات.'],
+      criteria:['انزلاق مستقيم داخل الدائرة.','امتداد كامل للذراع عند الرمي.','توازن وعدم خروج من الدائرة.'] },
+    { phase:'الوضعية التعلمية الثالثة', time:15,
+      objectives:['استثمار التقنية في منافسة قياس المسافة.'],
+      situations:['الموقف الثالث: منافسة بين الأفواج: لكل متعلم 3 رميات كاملة مع قياس المسافة وترتيب النتائج وإعلان الفائزين.'],
+      conditions:['احترام قانون رمي الجلة.','القياس الدقيق وأمن القطاع إلزامي.'],
+      criteria:['تحسين أفضل مسافة في المحاولات الثلاث.','احترام تسلسل (حمل – انزلاق – دفع – توازن).'] },
+    { ...COMMON_FINAL, time:10 }
+  ]
+},
+{
+  id:'basketball', label:'كرة السلة — النشاط الجماعي', short:'كرة السلة',
+  type:'جماعي', unit:'04', nearest:'08', nearestCount:48,
+  nature:'النشاط الجماعي',
+  skills:['المراوغة وتغيير الاتجاه','التمريرة الصدرية والمرتدة','الرمية الميدانية القريبة','الاندفاع الدفاعي'],
+  objective:'أن يتمكن المتعلم من المراوغة وتغيير الاتجاه وتمرير الكرة بدقة ضمن مواقف اللعب الجماعي.',
+  specificGoal:'التمكن من بناء هجمات منظمة بالتمرير والمراوغة والتصويب',
+  procedural:'أن يتمكن المتعلم من إنجاز سلسلة (مراوغة ← تمريرة ← رمية) 3 مرات بنجاح داخل وضعيات لعب مصغرة 3 ضد 3.',
+  terminal:'أن يتمكن المتعلم من ضبط الاستجابات السلوكية مع تنويع أشكال وشدة الحركة ضمن تنسيقية أو منتوج رياضي ذو صيغة جمالية.',
+  resources:'كرات سلة (عدد = عدد المتعلمين / 2) / سلتان أو طارتان / شواخص / صافرة / بطاقة ملاحظة',
+  card:{ definition:'كرة السلة نشاط جماعي 5 ضد 5، يهدف فيه الفريق إلى إدخال الكرة في سلة الخصم مع منعه من ذلك، في فضاء مغلق وبقواعد دقيقة للتمرير والمراوغة والتصويب.',
+    points:['المراوغة: الكرة على جانب الجسم، النظر للأمام، تغيير اليد عند الحاجة.','التمريرة: صدرية أو مرتدة حسب المسافة مع تتبع المتلقي.','الرمية: توضع الكرة فوق الجبهة، امتداد الذراع والرسغ (السوط) والمتابعة نحو السلة.','الدفاع: اندفاع دفاعي منخفض، مراقبة الخصم لا الكرة فقط.'],
+    rules:['لا جري بالكرة دون مراوغة (خطأ السفر).','لا مضاعفة المراوغة (خطأ المضاعفة).','الخطوات المحددة: اقبلة قابلة ثم رمية أو تمريرة. احترام التناوب في حالة الخطأ.'] },
+  stages:[
+    { ...COMMON_PREP, time:10 },
+    { phase:'الوضعية التعلمية الأولى', time:15,
+      objectives:['إتقان المراوغة مع تغيير الاتجاه والسرعة.'],
+      situations:['الموقف الأول: slalom بين الشواخص بالمراوغة (اليد اليمنى ثم اليسرى)، ثم 1 ضد 1 في مساحة مصغرة مع تغيير الاتجاه.','تصحيح وضعية الركبة المنخفضة والنظر للأمام.'],
+      conditions:['الكرة لا تتجاوز مستوى الورك.','تغيير اليد والاتجاه دون فقدان السيطرة.','احترام المسافات بين الأفواج.'],
+      criteria:['إتمام المسار دون فقدان الكرة في 3 محاولات.','تغيير اتجاه فعلي بخطوة جانبية.','المراوغة باليدين بالتساوي.'] },
+    { phase:'الوضعية التعلمية الثانية', time:10,
+      objectives:['التمريرة الدقيقة (صدرية/مرتدة) والاستقبال الآمن.'],
+      situations:['الموقف الثاني: تمرير متبادل بين الثنائي على مسافة 4–6م ثم الجري واستلام الكرة في التقدم، ثم لعبة «التمريرة المحدودة» (10 تمريرات دون اعتراض).'],
+      conditions:['هدف التمريرة صدر المتلقي.','استقبال باليدين مع «امتصاص» الكرة.','سرعة التنفيذ دون اندفاع عشوائي.'],
+      criteria:['وصول الكرة مباشرة للهدف في 3/3.','استقبال دون سقوط الكرة.','إنجاز 10 تمريرات دون اعتراض.'] },
+    { phase:'الوضعية التعلمية الثالثة', time:15,
+      objectives:['تنسيق (مراوغة – تمريرة – رمية) ضمن منافسة 3 ضد 3.'],
+      situations:['الموقف الثالث: مباريات مصغرة 3 ضد 3 على سلة واحدة: هدف الفريق تمريرة حاسمة ثم رمية، مع التحكيم الذاتي وتداول المراكز.'],
+      conditions:['احترام قانون اللعب المبسط.','التناوب على الهجوم والدفاع.','التحكيم الذاتي بين اللاعبين.'],
+      criteria:['بناء 3 هجمات منظمة على الأقل.','تسجيل أو محاولة رمية واضحة.','سلوك رياضي: تشجيع وتقبل الخسارة.'] },
+    { ...COMMON_FINAL, time:10 }
+  ]
+},
+{
+  id:'football', label:'كرة القدم — النشاط الجماعي', short:'كرة القدم',
+  type:'جماعي', unit:'05', nearest:'10', nearestCount:48,
+  nature:'النشاط الجماعي',
+  skills:['التحكم في الكرة وإيقافها','التمريرة القصيرة والتمرير الطويل','التصويب على المرمى','المراقبة والاستحواذ'],
+  objective:'أن يتمكن المتعلم من التحكم في الكرة وتمريرها بدقة والتصويب على المرمى ضمن مواقف جماعية.',
+  specificGoal:'التمكن من بناء اللعب الجماعي بالاستحواذ والتمرير والاختراق',
+  procedural:'أن يتمكن المتعلم من إنجاز دورة (استحواذ ← تمريرة ← استلام ← تصويب) بنجاح 3 مرات داخل وضعيات 4 ضد 4.',
+  terminal:'أن يتمكن المتعلم من ضبط الاستجابات السلوكية مع تنويع أشكال وشدة الحركة ضمن تنسيقية أو منتوج رياضي ذو صيغة جمالية.',
+  resources:'كرات (عدد = نصف عدد المتعلمين) / مرميان / شواخص / صدريات ملونة / صافرة / بطاقة ملاحظة',
+  card:{ definition:'كرة القدم نشاط جماعي 11 ضد 11 (مصغرة 5–7 ضد 5–7 في المدرسة)، يهدف فيه الفريق إلى تسجيل أهداف في مرمى الخصم بالأقدام والرأس فقط، ضمن احترام قانون اللعبة.',
+    points:['الاستحواذ: التحكم بالكرة بباطن القدم وإبعادها عن متناول الخصم.','التمريرة: تمريرة قصيرة بباطن القدم ودقيقة، أو طويلة بمشط القدم.','التصويب: مشط القدم الممدودة مع قفل الكاحل والنظر نحو المرمى.','الدفاع: تغطية بين الكرة والمرمى، واعتراض دون احتكاك جسدي عنيف.'],
+    rules:['اللعب باليد ممنوع لغير حارس المرمى داخل منطقة جزائه.','الاحتكاك العنيف أو اللعب المتهور = إنذار/إقصاء حسب الحالة.','رمي التماس والركلة الحرة حسب موضع المخالفة.'] },
+  stages:[
+    { ...COMMON_PREP, time:10 },
+    { phase:'الوضعية التعلمية الأولى', time:15,
+      objectives:['إتقان الاستحواذ وإيقاف الكرة بالتحكم بباطن القدم.'],
+      situations:['الموقف الأول: تمرير متبادل بين الثنائي مع إيقاف الكرة ثم إعادتها، ثم لعبة «من يمرر» (عدد تمريرات متتالية دون فقدان).'],
+      conditions:['إيقاف الكرة بباطن القدم لا بالصدر.','نظر للأمام قبل الاستلام.','سرعة متوسطة ثم تصاعدية.'],
+      criteria:['إيقاف متحكم في الكرة في 3/3.','إنجاز سلسلتين من 8 تمريرات.','عدم فقدان الكرة عند الاستلام.'] },
+    { phase:'الوضعية التعلمية الثانية', time:10,
+      objectives:['التمريرة القصيرة الدقيقة والتصويب بمشط القدم.'],
+      situations:['الموقف الثاني: تمرير ثم تصويب ساكن على المرمى من 10–12م، ثم تصويب بعد استلام متحرك (استلام أمامي ثم تسديدة). كل متعلم 5 تسديدات مع احتساب الأهداف.'],
+      conditions:['قفل الكاحل ومد مشط القدم.','النظر للمرمى لا للكرة لحظة التصويب.','التناوب المنظم على المواقف.'],
+      criteria:['تصويبة مباشرة بين القائمين 2/5 على الأقل.','تمريرة تصل لزميله في 4/5.','متابعة التصويب بعد التسديد.'] },
+    { phase:'الوضعية التعلمية الثالثة', time:15,
+      objectives:['تنسيق جماعي (استحواذ–تمرير–اختراق) ضمن منافسة 4 ضد 4.'],
+      situations:['الموقف الثالث: مباريات مصغرة 4 ضد 4 (شوطان قصيران) مع أهداف: الاستحواذ، بناء هجمة من الخلف، وتقبل الخسارة بروح رياضية.'],
+      conditions:['احترام قانون اللعب المبسط.','التناوب على المراكز مع نهاية كل شوط.','التحكيم الذاتي بمساعدة الأستاذ.'],
+      criteria:['بناء هجمتين منظمتين على الأقل.','تمريرات صحيحة أكثر من التشتيت.','سلوك رياضي وانضباط تكتيكي.'] },
+    { ...COMMON_FINAL, time:10 }
+  ]
+},
+{
+  id:'volleyball', label:'الكرة الطائرة — النشاط الجماعي', short:'الكرة الطائرة',
+  type:'جماعي', unit:'06', nearest:'12', nearestCount:48,
+  nature:'النشاط الجماعي',
+  skills:['الإرسال (تحت الكتف)','الاستقبال بأصابع اليدين','الضربة الساحقة','الدفاع عن المرمى'],
+  objective:'أن يتمكن المتعلم من إرسال الكرة بدقة واستقبالها بأصابع اليدين ضمن مواقف اللعب 6 ضد 6.',
+  specificGoal:'التمكن من ربط (إرسال ← استقبال ← إعداد ← سحق) في سلسلة لعب متكاملة',
+  procedural:'أن يتمكن المتعلم من إنجاز سلسلة هجوم كاملة بنجاح 3 مرات داخل وضعيات لعب مصغرة.',
+  terminal:'أن يتمكن المتعلم من ضبط الاستجابات السلوكية مع تنويع أشكال وشدة الحركة ضمن تنسيقية أو منتوج رياضي ذو صيغة جمالية.',
+  resources:'كرات طائرة (عدد = نصف عدد المتعلمين) / شبكة مرفوعة على 2م / ملعب مرسوم / صدريات / صافرة / بطاقة ملاحظة',
+  card:{ definition:'الكرة الطائرة نشاط جماعي 6 ضد 6، يضرب فيه الفريق الكرة فوق الشبكة بهدف لمس أرضية خصمه، دون إمساكها، مع احترام حد اللمسات الثلاث.',
+    points:['الإرسال: إرسال من خلف الخط تحت الكتف للناشئين، مع متابعة اليد نحو الشبكة.','الاستقبال: «التشكيل» — كفّان مفتوحان بزاوية، اللعب بالمنصات السفلية للساعدين.','الإعداد (التمريرة العليا): أصابع مفتوحة فوق الجبهة، الدفع بالأصابع والساقين معًا.','الضربة الساحقة: اقتراب – وثبة – ضرب براحة اليد فوق الرأس نحو الأماكن الفارغة.'],
+    rules:['ثلاث لمسات كحد أقصى للفريق قبل إرسال الكرة للخصم.','لمس الشبكة أثناء اللعب = نقطة للخصم.','دوران المراكز عكس عقارب الساعة عند ربح الإرسال.'] },
+  stages:[
+    { ...COMMON_PREP, time:10 },
+    { phase:'الوضعية التعلمية الأولى', time:15,
+      objectives:['إتقان الإرسال تحت الكتف والاستقبال بالساعدين.'],
+      situations:['الموقف الأول: إرسال فردي من خلف الخط نحو منطقة محددة (نصف الملعب)، ثم استقبال متبادل بثنائيات على 3–4م.','تصحيح منصّة الساعدين وزاوية الجسم.'],
+      conditions:['تمركز تحت الكرة قبل استقبالها.','إرسال هادئ دون اندفاع.','راحة قصيرة بين الإرسالات.'],
+      criteria:['إرسال داخل المنطقة 3/5.','استقبال في اتجاه المعد 3/5.','احترام دوران الإرسال.'] },
+    { phase:'الوضعية التعلمية الثانية', time:10,
+      objectives:['الإعداد بأصابع اليدين فوق الجبهة بدقة.'],
+      situations:['الموقف الثاني: تمرير عالي متبادل (إعداد – استقبال – إعداد) بين الثلاثي، ثم لعبة «أعدها للمعد» بهدف لمسة ثانية مثالية للساحق.'],
+      conditions:['الكفّان متواجهان فوق الجبهة.','دفع بالأصابع والساقين معًا.','ارتفاع الكرة ~2م خلف الشبكة.'],
+      criteria:['إعداد إلى النقطة المطلوبة 3/5.','أصابع مفتوحة دون «حمل» الكرة.','ثبات القدمين أثناء الإعداد.'] },
+    { phase:'الوضعية التعلمية الثالثة', time:15,
+      objectives:['تنسيق (إرسال ← استقبال ← إعداد ← سحق) ضمن لعب مصغر 6 ضد 6.'],
+      situations:['الموقف الثالث: لعب مصغر 6 ضد 6 (شوطان للفوز بنقاط قصيرة 15 نقطة) مع هدف: إيصال الكرة بلمسة ثانية إلى المعد ثم سحقها.'],
+      conditions:['احترام لمسات الثلاث.','دوران مراكز منتظم.','التحكيم الذاتي.'],
+      criteria:['سلسلة كاملة (إرسال→سحق) مرتين على الأقل.','فوز أو تقارب النقاط.','سلوك جماعي وروح رياضية.'] },
+    { ...COMMON_FINAL, time:10 }
+  ]
+}
+];
+
+/* ═══════════ عناصر الواجهة ═══════════ */
+const activitySel = $('#activity');
+const objectifTA  = $('#objectif');
+const chipsWrap   = $('#chips');
+const stagesBody  = $('#stagesBody');
+
+ACTIVITIES.forEach(a => {
+  const o = document.createElement('option');
+  o.value = a.id; o.textContent = a.label;
+  activitySel.appendChild(o);
+});
+
+let sessionType = 'تعليمية';
+
+function currentActivity(){
+  return ACTIVITIES.find(a => a.id === activitySel.value) || ACTIVITIES[0];
+}
+
+/* رقائق الأهداف الجاهزة */
+function renderChips(){
+  const a = currentActivity();
+  chipsWrap.innerHTML = a.skills.map(s =>
+    `<button class="chip" data-skill="${esc(s)}"><span aria-hidden="true">✨</span>${esc(s)}</button>`
+  ).join('');
+}
+chipsWrap.addEventListener('click', (e) => {
+  const chip = e.target.closest('.chip'); if (!chip) return;
+  chip.classList.toggle('active');
+  const skill = chip.dataset.skill;
+  let txt = objectifTA.value.trim();
+  if (chip.classList.contains('active')) {
+    if (!txt.includes(skill)) objectifTA.value = (txt ? txt + '؛ ' : '') + 'أن يتمكن المتعلم من ' + skill;
+    objectifTA.focus();
+  } else {
+    objectifTA.value = txt.split('؛').map(s => s.trim()).filter(s => s && !s.includes(skill)).join('؛ ');
+  }
+});
+
+/* نوع الحصة */
+$('#sessionTypeSeg').addEventListener('click', (e) => {
+  const btn = e.target.closest('.seg'); if (!btn) return;
+  sessionType = btn.dataset.v;
+  $$('.seg', $('#sessionTypeSeg')).forEach(b => {
+    b.classList.toggle('active', b === btn);
+    b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+  });
+});
+
+/* عند تغيير النشاط: تحديث الحقول الافتراضية */
+activitySel.addEventListener('change', () => {
+  const a = currentActivity();
+  objectifTA.value = a.objective;
+  $('#natVal').textContent = a.nature;
+  $('#skillsCount').textContent = a.skills.length;
+  $('#specificGoal').value = a.specificGoal;
+  $('#procedural').value = a.procedural;
+  $('#terminal').value = a.terminal;
+  renderChips();
+  generate();
+});
+
+/* ═══════════ توليد المذكرة ═══════════ */
+function scaleTimes(baseTimes, target){
+  const sum = baseTimes.reduce((x,y) => x+y, 0);
+  let scaled = baseTimes.map(t => Math.max(5, Math.round(t * target / sum / 5) * 5));
+  let diff = target - scaled.reduce((x,y) => x+y, 0);
+  let i = scaled.length - 1;
+  while (diff !== 0 && i >= 0) {
+    const delta = diff > 0 ? 5 : -5;
+    if (scaled[i] + delta >= 5) { scaled[i] += delta; diff -= delta; }
+    i--;
+    if (i < 0 && diff !== 0) i = scaled.length - 1;
+  }
+  return scaled;
+}
+
+const B = (arr) => arr.map(esc).join('<br>');
+
+function stageRowHTML(st){
+  return `<tr class="stage-row">
+    <td><span class="phase-name" contenteditable="true" spellcheck="false">${esc(st.phase)}</span>
+      <span class="row-tools">
+        <button type="button" data-act="add" title="إضافة مرحلة بعد هذه">＋ إضافة</button>
+        <button type="button" data-act="del" class="del" title="حذف المرحلة">🗑 حذف</button>
+      </span></td>
+    <td contenteditable="true" spellcheck="false">${B(st.objectives)}</td>
+    <td class="time-cell" contenteditable="true" spellcheck="false">${esc(st.time)} د</td>
+    <td contenteditable="true" spellcheck="false">${B(st.situations)}</td>
+    <td contenteditable="true" spellcheck="false">${B(st.conditions)}</td>
+    <td contenteditable="true" spellcheck="false">${B(st.criteria)}</td>
+  </tr>`;
+}
+
+function renderAnnex(a, duration){
+  const pts = a.card.points.map(p => `<li>${esc(p)}</li>`).join('');
+  const rules = a.card.rules.map(r => `<li>${esc(r)}</li>`).join('');
+  return `<p><b>التعريف:</b> ${esc(a.card.definition)}</p>
+    <p><b>النقاط التقنية:</b></p><ul>${pts}</ul>
+    <p><b>قانون النشاط / الملحوظات:</b></p><ul>${rules}</ul>`;
+}
+
+function renderPlanBar(stages, total){
+  const colors = ['#0f766e','#12805f','#17a398','#0b5c55','#3f8f7a'];
+  let acc = 0;
+  $('#planBar').innerHTML = stages.map((st, i) => {
+    const pct = Math.max(8, Math.round(st.time / total * 100));
+    acc += pct;
+    return `<div class="plan-seg" style="width:${pct}%;background:${colors[i % colors.length]}"><b>${esc(st.phase)}</b><span>${st.time} د</span></div>`;
+  }).join('');
+}
+
+function renderCardTab(a){
+  $('#cardContent').innerHTML = renderAnnex(a);
+  $('#chainObjectif').textContent = objectifTA.value.trim();
+  $('#chainProcedural').textContent = $('#procedural').value.trim();
+}
+
+function generate(){
+  const a = currentActivity();
+  const duration = Math.max(10, parseInt($('#duration').value, 10) || 60);
+  const learners = Math.max(1, parseInt($('#learners').value, 10) || 32);
+  const useNearest = $('#useNearest').checked;
+  const sessionLabel = sessionType === 'تعليمية' ? 'حصة تعليمية' : (sessionType === 'تشخيصي' ? 'حصة تشخيصية' : 'حصة تحصيلية');
+
+  /* سنة/قسم */
+  const classe = $('#classe').value.trim() || '—';
+  const memoNum = $('#memoNum').value.trim() || '00';
+  const unitNum = $('#unitNum').value.trim() || '00';
+  const dateVal = $('#date').value.trim() || '—';
+
+  /* ترويسة الوثيقة */
+  $('#lhMinistry').textContent = $('#ministry').value.trim() || 'وزارة التربية الوطنية';
+  $('#lhAcademy').textContent  = $('#academy').value.trim()  || '—';
+  $('#lhSchool').textContent   = $('#school').value.trim()   || '—';
+  $('#lhTeacher').textContent  = $('#teacher').value.trim()  || '—';
+  $('#lhSeason').textContent   = $('#season').value.trim()   || '—';
+  $('#sigTeacher').textContent = $('#teacher').value.trim()  || '—';
+
+  $('#docTitle').textContent = `مذكرة رقم ${memoNum} — ${a.short} — ${a.type === 'فردي' ? 'النشاط الفردي' : 'النشاط الجماعي'}`;
+
+  /* جدول المعلومات */
+  $('#itSchool').textContent   = $('#school').value.trim()   || '—';
+  $('#itClasse').textContent   = classe;
+  $('#itTeacher').textContent  = $('#teacher').value.trim()  || '—';
+  $('#itMemo').textContent     = memoNum;
+  $('#itUnit').textContent     = unitNum;
+  $('#itType').textContent     = sessionLabel;
+  $('#itActivity').innerHTML   = `${esc(a.short)} — ${a.type === 'فردي' ? 'النشاط الفردي' : 'النشاط الجماعي'} — التوقيت: <span id="itDuration">${duration}</span> د — التاريخ: <span id="itDate">${esc(dateVal)}</span>`;
+  $('#itResources').textContent = a.resources;
+  $('#itSpecific').textContent  = $('#specificGoal').value.trim() || a.specificGoal;
+  $('#itProcedural').textContent= $('#procedural').value.trim()   || a.procedural;
+  $('#itTerminal').textContent  = $('#terminal').value.trim()     || a.terminal;
+
+  /* الأوقات مع إعادة التوزيع لتطابق مدة الحصة */
+  const times = scaleTimes(a.stages.map(s => s.time), duration);
+  const stages = a.stages.map((s, i) => ({ ...s, time: times[i] }));
+
+  stagesBody.innerHTML = stages.map(stageRowHTML).join('');
+  $('#totalLine').textContent = `المجموع الكلي لزمن الحصة: ${duration} دقيقة — عدد المتعلمين: ${learners}`;
+
+  /* الملحق واللوحة 2 */
+  $('#annexContent').innerHTML = renderAnnex(a);
+  $('#exportAnnex').dispatchEvent(new Event('change'));
+  renderPlanBar(stages, duration);
+  renderCardTab(a);
+
+  /* المؤشرات */
+  $('#srcPill').textContent  = useNearest ? `من مذكراتك الأصلية · رقم ${a.nearest}` : 'توليد محلي مخصص';
+  $('#srcPill').classList.toggle('green', useNearest);
+  $('#metaPill').textContent = `${duration} د · ${classe}`;
+
+  document.title = `مذكرة رقم ${memoNum} — ${a.short} | منجز المذكرات البيداغوجية`;
+}
+
+$('#btnGenerate').addEventListener('click', () => {
+  generate();
+  toast('تم توليد المذكرة — يمكنك تعديل أي خانة مباشرة');
+});
+
+/* إعادة الضبط */
+const DEFAULTS = {
+  duration: 60, learners: 32, memoNum: '02', unitNum: '01',
+  classe: '3 علوم تجريبية', date: '2026/11/30',
+  ministry: 'وزارة التربية الوطنية', academy: 'معسكر',
+  school: 'اسم المؤسسة', teacher: 'الأستاذ', season: '2026 / 2027'
+};
+$('#btnReset').addEventListener('click', () => {
+  Object.entries(DEFAULTS).forEach(([id, v]) => { $('#' + id).value = v; });
+  activitySel.value = 'sprint60';
+  sessionType = 'تعليمية';
+  $$('#sessionTypeSeg .seg').forEach(b => b.classList.toggle('active', b.dataset.v === 'تعليمية'));
+  $('#useNearest').checked = true;
+  const a = currentActivity();
+  objectifTA.value = a.objective;
+  $('#specificGoal').value = a.specificGoal;
+  $('#procedural').value = a.procedural;
+  $('#terminal').value = a.terminal;
+  $('#natVal').textContent = a.nature;
+  $('#skillsCount').textContent = a.skills.length;
+  renderChips();
+  generate();
+  toast('تمت إعادة الضبط إلى القيم الافتراضية');
+});
+
+/* تمرير/حذف الصفوف */
+stagesBody.addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-act]'); if (!btn) return;
+  const row = btn.closest('tr.stage-row'); if (!row) return;
+  if (btn.dataset.act === 'del') {
+    if ($$('.stage-row', stagesBody).length <= 1) { toast('لا يمكن حذف جميع المراحل'); return; }
+    row.remove(); toast('تم حذف المرحلة');
+  } else if (btn.dataset.act === 'add') {
+    const empty = { phase:'مرحلة جديدة', time:10,
+      objectives:['هدف إجرائي جديد'], situations:['وضعية تعلم جديدة'],
+      conditions:['شرط جديد'], criteria:['معيار نجاح جديد'] };
+    row.insertAdjacentHTML('afterend', stageRowHTML(empty));
+    toast('أُضيفت مرحلة جديدة — انقر داخل الخلايا للتعديل');
+  }
+});
+$('#btnAddStage').addEventListener('click', () => {
+  stagesBody.insertAdjacentHTML('beforeend', stageRowHTML({ phase:'مرحلة جديدة', time:10,
+    objectives:['هدف إجرائي جديد'], situations:['وضعية تعلم جديدة'],
+    conditions:['شرط جديد'], criteria:['معيار نجاح جديد'] }));
+});
+
+/* الزوم */
+let zoom = 1;
+const ZOOM_STEP = 0.1, ZOOM_MIN = 0.5, ZOOM_MAX = 1.6;
+function applyZoom(){
+  $('#docPage').style.transform = `scale(${zoom})`;
+  $('#zoomVal').textContent = Math.round(zoom * 100) + '%';
+  const page = $('#docPage');
+  requestAnimationFrame(() => {
+    const h = page.offsetHeight * zoom;
+    page.parentElement.style.minHeight = h + 'px';
+  });
+}
+$('#zoomIn').addEventListener('click', () => { zoom = Math.min(ZOOM_MAX, +(zoom + ZOOM_STEP).toFixed(2)); applyZoom(); });
+$('#zoomOut').addEventListener('click', () => { zoom = Math.max(ZOOM_MIN, +(zoom - ZOOM_STEP).toFixed(2)); applyZoom(); });
+
+/* التبويبات */
+$$('.tab').forEach(tab => tab.addEventListener('click', () => {
+  $$('.tab').forEach(t => t.classList.toggle('active', t === tab));
+  $$('.panel').forEach(p => p.classList.toggle('active', p.id === tab.dataset.tab));
+}));
+
+/* الملحق في التصدير/الطباعة */
+$('#exportAnnex').addEventListener('change', (e) => {
+  $('#annexBlock').style.display = e.target.checked ? '' : 'none';
+});
+
+/* ═══════════ التصدير Word ═══════════ */
+function buildWordHTML(){
+  const pageClone = $('#docPage').cloneNode(true);
+  /* إزالة عناصر التحكم غير القابلة للطباعة */
+  $$('.row-tools, .add-stage-wrap', pageClone).forEach(n => n.remove());
+  const exportAnnex = $('#exportAnnex').checked;
+  const annex = $('#annexBlock', pageClone);
+  if (annex && !exportAnnex) annex.remove();
+  /* اللوحة غير النشطة لا تُصدَّر */
+  const inactive = $$('.panel', pageClone).find(p => !p.classList.contains('active'));
+  if (inactive) inactive.remove();
+
+  return `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<title>${esc(document.title)}</title>
+<style>
+@page WordSection1{size:A4;margin:1.6cm 1.4cm}
+div.WordSection1{page:WordSection1}
+body{font-family:"Traditional Arabic"," Simplified Arabic",serif;font-size:11pt;color:#111}
+table{border-collapse:collapse;width:100%}
+td,th{border:1pt solid #5f7a72;padding:4pt 5pt;font-size:9pt;vertical-align:top}
+.letterhead{text-align:center;line-height:1.7}
+.doc-topline{display:flex;justify-content:space-between;margin:10pt 0 0}
+.doc-title{text-align:center;color:#08453f;border-bottom:2pt solid #0f766e;padding-bottom:4pt}
+.info-table .k{background:#f2f7f5;font-weight:bold;width:20%}
+.stages-table thead th{background:#0f766e;color:#fff}
+.phase-name{font-weight:bold;color:#08453f}
+.total-row td{background:#e8f6ef;font-weight:bold;text-align:center}
+.annex{border:1.5pt dashed #0f766e;padding:8pt;margin-top:10pt}
+.sig-row{display:flex;gap:20pt;margin-top:26pt}
+.sig{flex:1;text-align:center}
+.sig .dots{border-top:1pt dashed #555;margin-top:34pt;padding-top:3pt}
+.plan-bar{display:flex;height:40pt;border:1pt solid #08453f}
+.plan-seg{color:#fff;font-size:7pt;text-align:center;display:flex;flex-direction:column;justify-content:center;border-left:1pt solid #fff}
+</style></head><body><div class="WordSection1">${pageClone.innerHTML}</div></body></html>`;
+}
+$('#btnWord').addEventListener('click', () => {
+  const blob = new Blob(['﻿', buildWordHTML()], { type: 'application/msword;charset=utf-8' });
+  const a = document.createElement('a');
+  const memoNum = $('#memoNum').value.trim() || '00';
+  a.href = URL.createObjectURL(blob);
+  a.download = `مذكرة_رقم_${memoNum}.doc`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  toast('تم تصدير ملف Word (.doc) — صالح لبرنامج Word');
+});
+$('#btnPrint').addEventListener('click', () => window.print());
+
+/* ═══════════ الحفظ والأرشيف (localStorage) ═══════════ */
+const ARCHIVE_KEY = 'monjez.memos.v1';
+function readArchive(){ try { return JSON.parse(localStorage.getItem(ARCHIVE_KEY)) || []; } catch { return []; } }
+function writeArchive(list){ localStorage.setItem(ARCHIVE_KEY, JSON.stringify(list)); }
+function currentFormState(){
+  return {
+    activity: activitySel.value, sessionType,
+    objectif: objectifTA.value, memoNum: $('#memoNum').value, unitNum: $('#unitNum').value,
+    classe: $('#classe').value, date: $('#date').value,
+    duration: $('#duration').value, learners: $('#learners').value,
+    ministry: $('#ministry').value, academy: $('#academy').value, school: $('#school').value,
+    teacher: $('#teacher').value, season: $('#season').value,
+    specificGoal: $('#specificGoal').value, procedural: $('#procedural').value,
+    terminal: $('#terminal').value, useNearest: $('#useNearest').checked,
+    exportAnnex: $('#exportAnnex').checked
+  };
+}
+function applyFormState(f){
+  activitySel.value = f.activity || 'sprint60';
+  sessionType = f.sessionType || 'تعليمية';
+  $$('#sessionTypeSeg .seg').forEach(b => b.classList.toggle('active', b.dataset.v === sessionType));
+  objectifTA.value = f.objectif ?? '';
+  $('#memoNum').value = f.memoNum ?? '02'; $('#unitNum').value = f.unitNum ?? '01';
+  $('#classe').value = f.classe ?? ''; $('#date').value = f.date ?? '';
+  $('#duration').value = f.duration ?? 60; $('#learners').value = f.learners ?? 32;
+  $('#ministry').value = f.ministry ?? ''; $('#academy').value = f.academy ?? '';
+  $('#school').value = f.school ?? ''; $('#teacher').value = f.teacher ?? '';
+  $('#season').value = f.season ?? '';
+  $('#specificGoal').value = f.specificGoal ?? ''; $('#procedural').value = f.procedural ?? '';
+  $('#terminal').value = f.terminal ?? '';
+  $('#useNearest').checked = f.useNearest !== false;
+  $('#exportAnnex').checked = f.exportAnnex !== false;
+  const a = currentActivity();
+  $('#natVal').textContent = a.nature; $('#skillsCount').textContent = a.skills.length;
+  renderChips();
+  generate();
+}
+$('#btnSave').addEventListener('click', () => {
+  const a = currentActivity();
+  const list = readArchive();
+  list.unshift({
+    id: Date.now(),
+    savedAt: new Date().toLocaleString('ar-DZ', { dateStyle: 'medium', timeStyle: 'short' }),
+    title: `مذكرة رقم ${$('#memoNum').value.trim() || '00'} — ${a.short}`,
+    form: currentFormState()
+  });
+  writeArchive(list.slice(0, 100));
+  toast('حُفظت المذكرة في الأرشيف 🗄️');
+});
+function renderArchive(){
+  const list = readArchive();
+  const wrap = $('#archiveList');
+  $('#archiveEmpty').classList.toggle('hidden', list.length !== 0);
+  wrap.innerHTML = list.map(item => `
+    <div class="archive-item" data-id="${item.id}">
+      <div><div class="t">${esc(item.title)}</div><div class="d">${esc(item.savedAt)}</div></div>
+      <div class="ops">
+        <button class="load" data-act="load">فتح</button>
+        <button class="del" data-act="del">حذف</button>
+      </div>
+    </div>`).join('');
+}
+$('#btnArchive').addEventListener('click', () => { renderArchive(); $('#archiveModal').classList.add('show'); });
+$('#archiveClose').addEventListener('click', () => $('#archiveModal').classList.remove('show'));
+$('#archiveModal').addEventListener('click', (e) => { if (e.target.id === 'archiveModal') $('#archiveModal').classList.remove('show'); });
+$('#archiveList').addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-act]'); if (!btn) return;
+  const itemEl = btn.closest('.archive-item'); const id = +itemEl.dataset.id;
+  const list = readArchive();
+  if (btn.dataset.act === 'del') {
+    writeArchive(list.filter(x => x.id !== id)); renderArchive(); toast('حُذفت من الأرشيف');
+  } else if (btn.dataset.act === 'load') {
+    const item = list.find(x => x.id === id);
+    if (item) { applyFormState(item.form); $('#archiveModal').classList.remove('show'); toast('تم فتح المذكرة من الأرشيف'); }
+  }
+});
+$('#archiveClearAll').addEventListener('click', () => {
+  if (!readArchive().length) { toast('الأرشيف فارغ أصلًا'); return; }
+  if (confirm('سيتم مسح جميع المذكرات المحفوظة نهائيًا. متابعة؟')) {
+    writeArchive([]); renderArchive(); toast('تم مسح الأرشيف كليًا');
+  }
+});
+
+/* ═══════════ زر «تثبيت التطبيق» (PWA) ═══════════ */
+const btnInstall = $('#btnInstall');
+const isStandalone = window.matchMedia('(display-mode: standalone)').matches
+  || window.navigator.standalone === true
+  || document.referrer.startsWith('android-app://');
+let deferredPrompt = null;
+
+const proto = location.protocol;
+const isLocalFile = proto !== 'http:' && proto !== 'https:';
+const ua = navigator.userAgent || '';
+const isIOS = /iPhone|iPad|iPod/i.test(ua);
+const isAndroid = /Android/i.test(ua);
+
+if (isLocalFile) {
+  $('#fileWarning').classList.remove('hidden');
+  $('#fwProto').textContent = proto.replace(':', '') + '://';
+}
+
+/* على HTTPS: الزر ظاهر دائمًا (ما عدا بعد التثبيت) — يكون فعالًا عبر beforeinstallprompt
+   في Chrome/Edge/Android، ويعطي إرشادات في المتصفحات التي لا تُطلق الحدث (Safari/iOS مثلًا) */
+function refreshInstallBtn(){
+  if (isStandalone || isLocalFile) { btnInstall.classList.add('hidden'); return; }
+  btnInstall.classList.remove('hidden');
+  if (isIOS) { const lbl = btnInstall.querySelector('svg'); btnInstall.childNodes[btnInstall.childNodes.length-1].textContent = ' أضف إلى الشاشة الرئيسية'; }
+}
+
+if (!isStandalone) {
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;   /* الزر ظاهر مسبقًا عبر refreshInstallBtn() */
+  });
+  window.addEventListener('appinstalled', () => {
+    deferredPrompt = null;
+    btnInstall.classList.add('hidden');
+    toast('✅ تم تثبيت التطبيق على جهازك');
+  });
+}
+
+btnInstall.addEventListener('click', async () => {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    try {
+      const { outcome } = await deferredPrompt.userChoice;
+      toast(outcome === 'accepted' ? 'شكرًا! جاري تثبيت التطبيق…' : 'يمكنك التثبيت لاحقًا من نفس الزر');
+    } catch { /* تجاهل */ }
+    deferredPrompt = null;
+    return;
+  }
+  if (isIOS) {
+    toast('على iPhone/iPad: افتح في Safari ← زر المشاركة ← «أضف إلى الشاشة الرئيسية»');
+  } else if (isAndroid) {
+    toast('من قائمة Chrome (⋮) ← «تثبيت التطبيق» أو «Add to Home screen»');
+  } else {
+    toast('من قائمة Chrome (⋮) ← «تثبيت منجز المذكرات…» أو أيقونة التثبيت في شريط العناوين');
+  }
+});
+
+refreshInstallBtn();
+
+/* ═══════════ Service Worker (دون إنترنت) ═══════════ */
+if ('serviceWorker' in navigator && !isLocalFile) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch((err) => {
+      console.warn('SW registration failed:', err);
+    });
+  });
+}
+
+/* ═══════════ التشغيل ═══════════ */
+(function init(){
+  activitySel.value = 'sprint60';
+  objectifTA.value = currentActivity().objective;
+  renderChips();
+  generate();
+  applyZoom();
+})();
+</script>
+</body>
+</html>
